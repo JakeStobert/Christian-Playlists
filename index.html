@@ -9,7 +9,7 @@
 <meta property="og:title" content="Christian Playlists">
 <meta property="og:description" content="Pick a playlist and listen on your music app.">
 <meta property="og:image" content="https://jakestobert.github.io/Christian-Playlists/preview.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <style>
 :root { color-scheme: light dark; --bg:#efe8dc; --ink:#241a14; --soft:#6b5a4d; }
 @media (prefers-color-scheme: dark) { :root { --bg:#1b1512; --ink:#f4ece0; --soft:#bba99a; } }
@@ -35,12 +35,24 @@ button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
 .new { display:inline-block; margin-left:.5rem; padding:.1rem .5rem; border-radius:1rem; background:#f6b26b; color:#241a14; font-size:.75rem; vertical-align:middle; }
 .note { margin-bottom:.15rem; color:var(--ink); }
 @media (prefers-reduced-motion: reduce) { .disc { transition:none; } }
+header { text-align:center; }
+h1, h2 { font-family:"Fraunces", Georgia, serif; }
+.welcome { margin-bottom:1.25rem; font-size:1.15rem; }
+ul { justify-content:center; }
+li { width:100%; justify-self:center; animation:rise .7s ease both; }
+li.featured { grid-column:1 / -1; max-width:30rem; margin-bottom:1rem; }
+li.featured h2 { font-size:2rem; }
+@keyframes rise { from { opacity:0; transform:translateY(1.25rem); } }
+@media (prefers-reduced-motion: reduce) { li { animation:none; } }
 </style>
 </head>
 <body>
 <main>
+  <header>
   <h1>Christian Playlists</h1>
+  <p class="welcome">Pick a record and press play.</p>
   <button id="surprise" type="button">Surprise me</button>
+  </header>
   <ul id="shelf"></ul>
 </main>
 <script src="playlists.js"></script>
@@ -77,6 +89,8 @@ for (const [i, list] of sorted.entries()) {
   link.append(make("p", "", "Choose your music app"));
   const item = make("li");
   item.append(link);
+  item.style.animationDelay = Math.min(i * 0.1, 1) + "s";
+  if (i === 0 && sorted.length > 1) item.className = "featured";
   document.getElementById("shelf").append(item);
 }
 </script>
