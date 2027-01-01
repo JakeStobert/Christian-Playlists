@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My playlists</title>
+<title>Christian Playlists</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jakestobert.github.io/Christian-Playlists/">
+<meta property="og:title" content="Christian Playlists">
+<meta property="og:description" content="Pick a playlist and listen on your music app.">
+<meta property="og:image" content="https://jakestobert.github.io/Christian-Playlists/preview.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root { color-scheme: light dark; --bg:#efe8dc; --ink:#241a14; --soft:#6b5a4d; }
@@ -11,7 +16,7 @@
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:"Bricolage Grotesque", system-ui, sans-serif; overflow-x:hidden; }
 main { max-width:64rem; margin:auto; padding:3rem 1.25rem; }
-h1 { font-size:clamp(2.5rem, 8vw, 4.5rem); margin:0 0 2.5rem; font-weight:800; line-height:1; }
+h1 { font-size:clamp(2.5rem, 8vw, 4.5rem); margin:0 0 1.25rem; font-weight:800; line-height:1; }
 ul { list-style:none; padding:0; margin:0; display:grid; gap:3rem 2rem; grid-template-columns:repeat(auto-fill, minmax(min(15rem,100%), 1fr)); }
 li { max-width:22rem; }
 a { color:inherit; text-decoration:none; display:block; }
@@ -25,12 +30,17 @@ a:hover .disc, a:focus-visible .disc { transform:translateX(38%) rotate(200deg);
 h2 { margin:1.1rem 0 0.15rem; font-size:1.3rem; }
 p { margin:0; color:var(--soft); }
 a:focus-visible { outline:3px solid var(--ink); outline-offset:0.5rem; }
+button { font:inherit; font-weight:800; color:var(--bg); background:var(--ink); border:0; border-radius:2rem; padding:.7rem 1.4rem; margin-bottom:2.5rem; cursor:pointer; }
+button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+.new { display:inline-block; margin-left:.5rem; padding:.1rem .5rem; border-radius:1rem; background:#f6b26b; color:#241a14; font-size:.75rem; vertical-align:middle; }
+.note { margin-bottom:.15rem; color:var(--ink); }
 @media (prefers-reduced-motion: reduce) { .disc { transition:none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>My playlists</h1>
+  <h1>Christian Playlists</h1>
+  <button id="surprise" type="button">Surprise me</button>
   <ul id="shelf"></ul>
 </main>
 <script src="playlists.js"></script>
@@ -38,7 +48,12 @@ a:focus-visible { outline:3px solid var(--ink); outline-offset:0.5rem; }
 const colours = ["#8fd9a8", "#f4a6b4", "#f6b26b", "#9cc4f0"];
 const make = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text || "" });
 
-for (const [i, list] of playlists.entries()) {
+const sorted = [...playlists].sort((a, b) => (b.added || "").localeCompare(a.added || ""));
+document.getElementById("surprise").onclick = () => {
+  if (sorted.length) location.href = sorted[Math.floor(Math.random() * sorted.length)].url;
+};
+
+for (const [i, list] of sorted.entries()) {
   const colour = colours[i % colours.length];
   const link = make("a");
   link.href = list.url;
@@ -55,7 +70,11 @@ for (const [i, list] of playlists.entries()) {
     sleeve.replaceChildren(img);
   }
   album.append(disc, sleeve);
-  link.append(album, make("h2", "", list.title), make("p", "", "Choose your music app"));
+  const title = make("h2", "", list.title);
+  if (Date.now() - Date.parse(list.added) < 30 * 864e5) title.append(make("span", "new", "New"));
+  link.append(album, title);
+  if (list.note) link.append(make("p", "note", list.note));
+  link.append(make("p", "", "Choose your music app"));
   const item = make("li");
   item.append(link);
   document.getElementById("shelf").append(item);
