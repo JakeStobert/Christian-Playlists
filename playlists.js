@@ -7,7 +7,7 @@ const playlists = [
   { title: "Calm Christian",       url: "https://sdz.sh/yVQPd4", cover: "Covers/Calm.jpeg" },
   { title: "Acoustic Christian",       url: "https://sdz.sh/H2pWoT", cover: "Covers/Acoustic.jpeg" },
   { title: "LoFi Chill Study mix",       url: "https://sdz.sh/i29r2g", cover: "Covers/Chill LoFi.jpeg" },
-  { title: "Christian Rock/Metal",       url: "https://sdz.sh/HMWEAH", cover: "Covers/Rock_metal.jpeg" },
+  { title: "Christian Rock/Metal",       url: "https://sdz.sh/HMWEAH", cover: "Covers/Rock_Metal.jpeg" },
   { title: "Instrumental Christian",       url: "https://sdz.sh/S8wABT", cover: "Covers/Instrumental.jpeg" },
   { title: "Christ Christmas",       url: "https://sdz.sh/aphh9d", cover: "Covers/Christmas.jpeg" }
   
